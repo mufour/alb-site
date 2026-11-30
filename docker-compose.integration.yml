@@ -1,0 +1,18 @@
+# Local PHP + Spring Boot integration preview; NOT a production deployment.
+# Start the backend on the Windows host, port 8080, before using this proxy.
+services:
+  php-preview:
+    image: php:8.3-apache
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      ALB_PUBLIC_API_ENABLED: "1"
+      # Start with news only; enable each other section after importing its history.
+      ALB_PUBLIC_API_SECTIONS: ${ALB_PUBLIC_API_SECTIONS:-news}
+    volumes:
+      - ./:/var/www/html:ro
+      - ./deploy/apache-local-integration.conf:/etc/apache2/sites-available/000-default.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["bash", "-lc", "a2enmod rewrite proxy proxy_http headers >/dev/null && exec apache2-foreground"]
