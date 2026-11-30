@@ -34,6 +34,8 @@ jobs:
           cache-dependency-path: fr.alb.backend/pom.xml
       - name: Compile and run tests
         run: mvn -B -ntp clean verify
+      - name: Validate browser back-office JavaScript
+        run: node --check src/main/resources/static/backoffice/app.js
       - name: Verify production Docker image builds
         run: docker build -t alb-backend:ci .
 
