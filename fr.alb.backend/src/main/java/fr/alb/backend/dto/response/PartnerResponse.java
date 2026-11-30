@@ -21,6 +21,8 @@ public class PartnerResponse {
 
     private String websiteUrl;
 
+    private String description;
+
     private Integer displayOrder;
 
     private Long imageId;

@@ -34,3 +34,69 @@ jobs:
           cache-dependency-path: fr.alb.backend/pom.xml
       - name: Compile and run tests
         run: mvn -B -ntp clean verify
+      - name: Verify production Docker image builds
+        run: docker build -t alb-backend:ci .
+
+  postgres-smoke:
+    name: PostgreSQL 16 - Flyway and production startup
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: alb_ci
+          POSTGRES_USER: alb_ci
+          # Only in the isolated, ephemeral CI service. Not for production.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U alb_ci -d alb_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: fr.alb.backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: fr.alb.backend/pom.xml
+      - name: Package application
+        run: mvn -B -ntp -DskipTests package
+      - name: Boot production profile against PostgreSQL and probe API
+        env:
+          SPRING_PROFILES_ACTIVE: prod
+          ALB_DB_URL: jdbc:postgresql://localhost:5432/alb_ci
+          ALB_DB_USER: alb_ci
+          # CI-only values from public workflow metadata, not real secrets.
+          ALB_DB_PASSWORD: ${{ github.run_id }}
+          ALB_ADMIN_PASSWORD: ${{ github.sha }}
+          ALB_UPLOAD_DIR: /tmp/alb-ci-uploads
+        run: |
+          java -jar target/alb-backend-0.0.1-SNAPSHOT.jar > /tmp/alb-ci.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          status=000
+          for attempt in $(seq 1 60); do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/api/public/news || true)
+            if [ "$status" = "200" ]; then break; fi
+            sleep 2
+          done
+          if [ "$status" != "200" ]; then
+            echo "Production startup or public endpoint failed."
+            cat /tmp/alb-ci.log
+            exit 1
+          fi
+          admin_status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/api/admin/news)
+          if [ "$admin_status" != "401" ]; then
+            echo "Admin endpoint unexpectedly accessible: HTTP $admin_status"
+            exit 1
+          fi
+          echo "PostgreSQL + Flyway + API public + admin protection: OK"

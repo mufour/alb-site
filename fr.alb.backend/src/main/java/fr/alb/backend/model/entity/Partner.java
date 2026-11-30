@@ -17,6 +17,9 @@ public class Partner extends BaseEntity {
 
     private String websiteUrl;
 
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
     @ManyToOne
     @JoinColumn(name = "image_id")
     private Media image;
@@ -37,6 +40,14 @@ public class Partner extends BaseEntity {
 
     public void setWebsiteUrl(String websiteUrl) {
         this.websiteUrl = websiteUrl;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Integer getDisplayOrder() {

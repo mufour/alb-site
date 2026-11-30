@@ -17,6 +17,7 @@ public class PartnerMapper {
         partner.setName(request.getName());
         partner.setType(request.getType());
         partner.setWebsiteUrl(request.getWebsiteUrl());
+        partner.setDescription(request.getDescription());
         partner.setDisplayOrder(request.getDisplayOrder());
 
         return partner;
@@ -30,6 +31,7 @@ public class PartnerMapper {
         response.setName(partner.getName());
         response.setType(partner.getType());
         response.setWebsiteUrl(partner.getWebsiteUrl());
+        response.setDescription(partner.getDescription());
         response.setDisplayOrder(partner.getDisplayOrder());
 
         if (partner.getImage() != null) {
@@ -44,6 +46,7 @@ public class PartnerMapper {
         partner.setName(request.getName());
         partner.setType(request.getType());
         partner.setWebsiteUrl(request.getWebsiteUrl());
+        partner.setDescription(request.getDescription());
         partner.setDisplayOrder(request.getDisplayOrder());
     }
 }

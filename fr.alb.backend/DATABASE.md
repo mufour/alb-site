@@ -71,29 +71,21 @@ Executed by the project developer on Windows:
 
 Still pending: review of local Git working tree and final pull-request review.
 
-## Administration API security (development phase)
+## Sécurité de l'API d'administration (sessions et CSRF)
 
-The public website can read content with `GET /api/**` without authentication.
-All other `/api/**` methods require HTTP Basic authentication with an `ADMIN` account.
-The username defaults to `admin`; configure `ALB_ADMIN_USERNAME` and a strong
-`ALB_ADMIN_PASSWORD` in the local `.env` file (never commit it).
-If `ALB_ADMIN_PASSWORD` is missing, no admin account is provisioned and writes remain locked.
+Depuis la PR #8, l'authentification HTTP Basic **n'est plus utilisée**.
 
-Git Bash example before running Spring Boot:
+- Les accès anonymes en lecture sont limités à `GET /api/public/**` et à l'initialisation CSRF.
+- L'administrateur se connecte avec `POST /api/auth/login`, reçoit un cookie de session `JSESSIONID` et utilise le jeton `X-CSRF-TOKEN` pour POST/PUT/PATCH/DELETE.
+- Consulter `ADMIN_SESSION_AUTH.md` pour le parcours de connexion Bruno et le rappel de ne pas versionner les mots de passe.
+- Un média public est accessible via `GET /api/public/media/{id}/file` uniquement s'il est associé à un contenu public. Voir `BACKEND_PUBLIC_API.md`.
+
+## Préparation de production
+
+La configuration `postgres` sert au développement local avec PostgreSQL. Pour la production, activer le profil **`prod`** : configuration PostgreSQL obligatoire, migrations Flyway, cookie Secure et dossier d'uploads persistant. Suivre `PRODUCTION_DEPLOYMENT.md` ; ne pas exposer H2 ou la base de données sur Internet.
 
 ```bash
-set -a
-source .env
-set +a
-mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+mvn clean verify
 ```
 
-For Bruno write requests, choose Basic Auth and supply the configured username and password.
-Anonymous POST/PUT/DELETE requests should return HTTP 401; public GET requests remain accessible.
-Run `mvn clean verify` before merging.
-
-**Security scope:** HTTP Basic is a temporary solution for local API development only.
-Do not deploy this configuration as a production browser back-office: credentials require
-HTTPS in transit, and a browser-based administration area should use a dedicated login,
-secure session cookies, CSRF protection, and explicit CORS configuration. The existing
-H2 console is not accessible through the API security policy.
+Le workflow GitHub Actions de ce projet exécute la compilation et les tests en intégration continue. Le profil de production, la construction Docker et le démarrage contre PostgreSQL seront également vérifiés par la CI de la PR de durcissement.

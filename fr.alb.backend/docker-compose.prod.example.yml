@@ -1,0 +1,48 @@
+# Example single-host deployment behind an HTTPS reverse proxy.
+# Keep the environment file outside version control.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: alb_db
+      POSTGRES_USER: ${ALB_DB_USER:?ALB_DB_USER required}
+      POSTGRES_PASSWORD: ${ALB_DB_PASSWORD:?ALB_DB_PASSWORD required}
+    volumes:
+      - alb_postgres_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ALB_DB_USER} -d alb_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - internal
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      ALB_DB_URL: jdbc:postgresql://db:5432/alb_db
+      ALB_DB_USER: ${ALB_DB_USER:?ALB_DB_USER required}
+      ALB_DB_PASSWORD: ${ALB_DB_PASSWORD:?ALB_DB_PASSWORD required}
+      ALB_ADMIN_USERNAME: ${ALB_ADMIN_USERNAME:-admin}
+      ALB_ADMIN_PASSWORD: ${ALB_ADMIN_PASSWORD:?ALB_ADMIN_PASSWORD required}
+      ALB_UPLOAD_DIR: /data/uploads
+    volumes:
+      - alb_media_prod:/data/uploads
+    ports:
+      # No public HTTP listener: reverse proxy on the same host only.
+      - "127.0.0.1:8080:8080"
+    networks:
+      - internal
+
+networks:
+  internal:
+
+volumes:
+  alb_postgres_prod:
+  alb_media_prod:
