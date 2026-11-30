@@ -175,6 +175,7 @@ async function login(event) {
       "Identifiant ou mot de passe incorrect." : "Connexion impossible (HTTP " + response.status + ").");
     await csrfBootstrap(); // Token is rotated after successful authentication.
     const profile = await api("/api/auth/me");
+    dom.loginForm.reset(); // Do not retain credentials in form controls.
     showWorkspace(profile.username);
     await loadModule("news");
   } catch (error) {
