@@ -4,6 +4,8 @@
 (() => {
   "use strict";
   const BASE = "/api/public";
+  const enabled = new Set((document.currentScript?.dataset.albSections || "")
+    .split(",").map(value => value.trim()).filter(Boolean));
   const MAX_ITEMS = 500;
   const TIMEOUT = 7000;
   const txt = v => typeof v === "string" ? v.trim() : "";
@@ -232,9 +234,9 @@
       console.warn("ALB : conservation du contenu historique (" + path + ").", error);
     });
   }
-  if (document.getElementById("alb-cms-news")) start("/news", newsView);
-  if (document.getElementById("alb-cms-events")) start("/events", eventsView);
-  if (document.getElementById("alb-cms-partners")) start("/partners", partnersView);
-  if (document.getElementById("alb-cms-team")) start("/team-members", teamView);
-  if (document.querySelector(".bandef-track")) start("/banner-images", bannerView);
+  if (enabled.has("news") && document.getElementById("alb-cms-news")) start("/news", newsView);
+  if (enabled.has("events") && document.getElementById("alb-cms-events")) start("/events", eventsView);
+  if (enabled.has("partners") && document.getElementById("alb-cms-partners")) start("/partners", partnersView);
+  if (enabled.has("team") && document.getElementById("alb-cms-team")) start("/team-members", teamView);
+  if (enabled.has("banner") && document.querySelector(".bandef-track")) start("/banner-images", bannerView);
 })();

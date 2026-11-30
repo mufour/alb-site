@@ -255,7 +255,7 @@
     <?php include 'components/footer.php'; ?>
 
     <?php if (getenv('ALB_PUBLIC_API_ENABLED') === '1'): ?>
-    <script src="/public/js/alb-public-api.js" defer></script>
+    <script src="/public/js/alb-public-api.js" data-alb-sections="<?php echo htmlspecialchars(getenv('ALB_PUBLIC_API_SECTIONS') ?: '', ENT_QUOTES, 'UTF-8'); ?>" defer></script>
     <?php endif; ?>
 
 </body>
