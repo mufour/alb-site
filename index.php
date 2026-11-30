@@ -108,6 +108,8 @@
                 </div>
             </div>
         </div>
+        <section id="alb-cms-news" aria-label="Actualités publiées" hidden></section>
+        <div id="alb-legacy-news">
         <div class="w-12-content-news">
             <div class="text">
                 <h3>L'appel du 18 Juin</h3>
@@ -225,6 +227,7 @@
                     plus</a>
             </div>
         </div>
+        </div><!-- /alb-legacy-news -->
         <br>
         <div class="cards">
             <div class="card">
@@ -250,6 +253,10 @@
     </main>
 
     <?php include 'components/footer.php'; ?>
+
+    <?php if (getenv('ALB_PUBLIC_API_ENABLED') === '1'): ?>
+    <script src="/public/js/alb-public-api.js" data-alb-sections="<?php echo htmlspecialchars(getenv('ALB_PUBLIC_API_SECTIONS') ?: '', ENT_QUOTES, 'UTF-8'); ?>" defer></script>
+    <?php endif; ?>
 
 </body>
 

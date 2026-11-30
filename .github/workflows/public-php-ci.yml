@@ -1,0 +1,54 @@
+name: PHP public API integration
+
+on:
+  pull_request:
+    paths:
+      - "*.php"
+      - "components/**"
+      - "public/js/alb-public-api.js"
+      - "public/js/scripts.js"
+      - "public/styles.css"
+      - "docker-compose.integration.yml"
+      - "deploy/apache-local-integration.conf"
+      - "tests/public-api-integration.test.cjs"
+      - ".github/workflows/public-php-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "*.php"
+      - "public/js/alb-public-api.js"
+      - "public/js/scripts.js"
+      - "public/styles.css"
+      - "docker-compose.integration.yml"
+      - "deploy/apache-local-integration.conf"
+      - "tests/public-api-integration.test.cjs"
+      - ".github/workflows/public-php-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  public-integration:
+    name: PHP, JavaScript and Compose validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure PHP 8.3 for linting
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: none
+          coverage: none
+      - name: Lint updated PHP pages
+        run: |
+          for file in index.php evenements.php lequipe.php associatifs.php institutionels.php; do
+            php -l "$file"
+          done
+      - name: Check JS syntax and execute fallback/security unit tests
+        run: |
+          node --check public/js/scripts.js
+          node --check public/js/alb-public-api.js
+          node --test tests/public-api-integration.test.cjs
+      - name: Validate local Compose configuration
+        run: docker compose -f docker-compose.integration.yml config -q

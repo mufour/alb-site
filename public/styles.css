@@ -1125,3 +1125,17 @@ header {
         margin: 16px;
     }
 }
+
+/* Contenus ALB chargés depuis l'API (actifs uniquement avec ALB_PUBLIC_API_ENABLED). */
+#alb-cms-news[hidden], #alb-legacy-news[hidden],
+#alb-cms-events[hidden], #alb-legacy-events[hidden],
+#alb-cms-partners[hidden], #alb-legacy-partners[hidden],
+#alb-cms-team[hidden], #alb-legacy-team[hidden],
+#alb-cms-partners .card-partner[hidden] { display: none !important; }
+.alb-api-text { white-space: pre-line; overflow-wrap: anywhere; }
+.alb-api-event-date { font-weight: 600; }
+.alb-api-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.alb-api-team-card { background: #f5e6d8; border: 1px solid #e7d0bc; border-radius: 8px; padding: 18px; }
+.alb-api-team-card h4 { margin: 0 0 6px; }
+.alb-api-team-role { font-weight: 650; color: #6d3715; }
+#alb-cms-news img, #alb-cms-events img { max-width: 100%; height: auto; }

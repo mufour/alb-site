@@ -28,6 +28,8 @@
             <h3>L'équipe</h3>
             <hr>
         </div>
+        <section id="alb-cms-team" aria-label="Membres de l’équipe" hidden></section>
+        <div id="alb-legacy-team">
         <div class="row2">
             <div class="w-6-team" id="salaries">
                 <h4>Les salariés</h4>
@@ -93,6 +95,7 @@
                 <p>Achouak Zoghbi</p>
             </div>
         </div>
+        </div><!-- /alb-legacy-team -->
         <div class="cards">
             <div class="card">
                 <br><img src="images/picto_atelier.png" width="100" height="100" alt="picto_atelier">
@@ -119,6 +122,10 @@
     </main>
 
     <?php require_once 'components/footer.php'; ?>
+
+    <?php if (getenv('ALB_PUBLIC_API_ENABLED') === '1'): ?>
+    <script src="/public/js/alb-public-api.js" data-alb-sections="<?php echo htmlspecialchars(getenv('ALB_PUBLIC_API_SECTIONS') ?: '', ENT_QUOTES, 'UTF-8'); ?>" defer></script>
+    <?php endif; ?>
 
 </body>
 
