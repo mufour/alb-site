@@ -10,4 +10,5 @@ public interface BannerImageRepository extends JpaRepository<BannerImage, Long> 
 
     List<BannerImage> findByActiveTrueOrderByDisplayOrderAsc();
     Optional<BannerImage> findByTitle(String title);
+    boolean existsByImage_IdAndActiveTrue(Long imageId);
 }

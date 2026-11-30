@@ -11,4 +11,5 @@ public interface NewsRepository extends JpaRepository<News, Long> {
     List<News> findByPublishedTrueOrderByCreatedAtDesc();
     Optional<News> findByTitle(String title);
     Optional<News> findBySubtitle(String subtitle);
+    boolean existsByImage_IdAndPublishedTrue(Long imageId);
 }
