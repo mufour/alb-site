@@ -6,6 +6,14 @@ Ce backend s'inscrit dans le projet de modernisation du site internet de l'Amica
 L'objectif est de faire évoluer un site vitrine statique vers une application web administrable, afin de permettre à l'association de gérer ses contenus de manière autonome, sans modifier directement les fichiers HTML.
 Le projet est développé progressivement, à partir du site existant.
 
+## Interface d'administration en cours de recette
+
+Le back-office navigateur est disponible, en développement local, à l'adresse **http://localhost:8080/backoffice/index.html** lorsque Spring Boot est démarré avec le profil PostgreSQL et les variables administrateur configurées.
+
+Il permet de gérer les actualités, événements, images du bandeau, partenaires, équipe, pages de contenu et médias. Voir [BACKOFFICE_UI.md](BACKOFFICE_UI.md) pour le parcours de connexion, la recette et les précautions de déploiement.
+
+**Important :** le site PHP déjà en ligne reste statique et n'est pas encore connecté aux endpoints publics du back-end. Les ateliers, actions scolaires et aide administrative sont volontairement exclus du périmètre dynamique.
+
 ### Stack technique
 
 - **Java 21** – Langage backend

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Administration | Amicale Laïque de Bacalan</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="logo-mark" aria-hidden="true">ALB</div>
+      <p class="eyebrow">Amicale Laïque de Bacalan</p>
+      <h1>Administration</h1>
+      <p class="muted">Connectez-vous pour gérer les contenus de l'association.</p>
+      <form id="loginForm" class="stack">
+        <label for="username">Identifiant</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="loginButton" class="primary" type="submit">Se connecter</button>
+      </form>
+      <p id="loginNotice" class="notice" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar" aria-label="Navigation de l'administration">
+      <div class="sidebar-brand">
+        <div class="logo-mark small" aria-hidden="true">ALB</div>
+        <div><strong>Administration</strong><small>Gestion des contenus</small></div>
+      </div>
+      <nav id="moduleNav" class="module-nav" aria-label="Rubriques"></nav>
+      <div class="sidebar-footer">Amicale Laïque de Bacalan<br>Version initiale du back-office</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Espace sécurisé</p>
+          <strong id="accountLabel">Administration</strong>
+        </div>
+        <button id="logoutButton" class="secondary" type="button">Se déconnecter</button>
+      </header>
+
+      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Gestion du site</p>
+          <h1 id="moduleTitle">Actualités</h1>
+          <p id="moduleHint" class="muted"></p>
+        </div>
+        <button id="addButton" class="primary" type="button">Ajouter</button>
+      </div>
+
+      <div class="layout">
+        <section class="list-panel" aria-label="Contenus enregistrés">
+          <div class="section-title"><h2>Contenus</h2><span id="itemCount" class="counter">0</span></div>
+          <div id="items" class="items"></div>
+        </section>
+
+        <section id="editorPanel" class="editor-panel" aria-label="Formulaire de contenu" hidden>
+          <div class="section-title">
+            <h2 id="editorTitle">Nouveau contenu</h2>
+            <button id="closeEditor" class="icon-button" type="button" aria-label="Fermer le formulaire">×</button>
+          </div>
+          <form id="editorForm" class="form-grid"></form>
+          <div class="editor-actions">
+            <button id="saveButton" class="primary" type="submit" form="editorForm">Enregistrer</button>
+            <button id="cancelButton" class="secondary" type="button">Annuler</button>
+          </div>
+        </section>
+
+        <section id="mediaPanel" class="editor-panel" aria-label="Importer une image" hidden>
+          <div class="section-title"><h2>Importer un média</h2></div>
+          <form id="uploadForm" class="stack">
+            <label for="uploadFile">Image JPEG, PNG ou WebP (5 Mo maximum)</label>
+            <input id="uploadFile" name="file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+            <button id="uploadButton" class="primary" type="submit">Importer l'image</button>
+          </form>
+        </section>
+      </div>
+      <footer class="main-footer">Le site public existant n'est pas modifié par cette interface.</footer>
+    </main>
+  </div>
+</body>
+</html>

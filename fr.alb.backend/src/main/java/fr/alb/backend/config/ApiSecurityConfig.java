@@ -41,8 +41,8 @@ public class ApiSecurityConfig {
                                 .sessionFixation(fixation -> fixation.changeSessionId()))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/public/**", "/api/auth/csrf").permitAll()
-                        .requestMatchers(HttpMethod.HEAD, "/api/public/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/public/**", "/api/auth/csrf", "/backoffice/**").permitAll()
+                        .requestMatchers(HttpMethod.HEAD, "/api/public/**", "/backoffice/**").permitAll()
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .formLogin(form -> form
