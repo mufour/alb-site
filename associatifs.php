@@ -37,6 +37,8 @@
                     placeholder=" Nom du partenaire ...">
             </div>
         </div>
+        <section id="alb-cms-partners" data-partner-type="ASSOCIATIF" aria-label="Partenaires" hidden></section>
+        <div id="alb-legacy-partners">
         <div class="row">
             <div class="card-partner">
                 <div class="partner">
@@ -631,6 +633,7 @@
                 <div class="partner-img"><img src="images/logo-vrac.jpg" alt="logo-vrac"></div>
             </div>
         </div>
+        </div><!-- /alb-legacy-partners -->
         <div class="cards">
             <div class="card">
                 <br><img src="images/picto_atelier.png" width="100" height="100" alt="picto_atelier">
@@ -657,6 +660,10 @@
     </main>
 
     <?php require_once 'components/footer.php'; ?>
+
+    <?php if (getenv('ALB_PUBLIC_API_ENABLED') === '1'): ?>
+    <script src="/public/js/alb-public-api.js" defer></script>
+    <?php endif; ?>
 
 </body>
 

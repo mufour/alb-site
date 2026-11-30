@@ -28,6 +28,8 @@
             <h3>Les évènements de l'Amicale Laïque de Bacalan</h3>
             <hr>
         </div>
+        <section id="alb-cms-events" aria-label="Événements publiés" hidden></section>
+        <div id="alb-legacy-events">
         <div class="title">
             <h4>Evenements à venir</h4>
         </div>
@@ -335,6 +337,7 @@
                         src="images/aff-stage_art.jpg" alt="stage-fevrier-2024" height="300" width="200"
                         class="side-img"></a></div>
         </div>
+        </div><!-- /alb-legacy-events -->
         <div class="cards">
             <div class="card">
                 <br><img src="images/picto_atelier.png" width="100" height="100" alt="picto_atelier">
@@ -359,6 +362,10 @@
     </main>
 
     <?php require_once 'components/footer.php'; ?>
+
+    <?php if (getenv('ALB_PUBLIC_API_ENABLED') === '1'): ?>
+    <script src="/public/js/alb-public-api.js" defer></script>
+    <?php endif; ?>
 
 </body>
 
