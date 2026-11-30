@@ -1,15 +1,15 @@
 package fr.alb.backend.controller;
 
 import org.junit.jupiter.api.Test;
+import java.nio.charset.StandardCharsets;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
@@ -27,7 +27,9 @@ class BackofficeResourcesSecurityTest {
     void anonymousVisitorCanLoadLoginPageAndStaticAssets() throws Exception {
         mvc.perform(get("/backoffice/index.html"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Amicale Laïque de Bacalan")));
+                .andExpect(result -> assertTrue(
+                        new String(result.getResponse().getContentAsByteArray(), StandardCharsets.UTF_8)
+                                .contains("Amicale Laïque de Bacalan")));
         mvc.perform(get("/backoffice/styles.css")).andExpect(status().isOk());
         mvc.perform(get("/backoffice/app.js")).andExpect(status().isOk());
     }
