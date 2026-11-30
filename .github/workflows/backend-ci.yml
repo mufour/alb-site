@@ -96,6 +96,12 @@ jobs:
             cat /tmp/alb-ci.log
             exit 1
           fi
+          backoffice_status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/backoffice/index.html)
+          script_status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/backoffice/app.js)
+          if [ "$backoffice_status" != "200" ] || [ "$script_status" != "200" ]; then
+            echo "Back-office static assets are not reachable: html=$backoffice_status js=$script_status"
+            exit 1
+          fi
           admin_status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/api/admin/news)
           if [ "$admin_status" != "401" ]; then
             echo "Admin endpoint unexpectedly accessible: HTTP $admin_status"
