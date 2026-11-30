@@ -10,4 +10,5 @@ public interface PartnerRepository extends JpaRepository<Partner, Long> {
 
     List<Partner> findByTypeOrderByDisplayOrderAsc(PartnerType type);
     List<Partner> findAllByOrderByDisplayOrderAsc();
+    boolean existsByImage_Id(Long imageId);
 }

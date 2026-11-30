@@ -9,4 +9,5 @@ public interface EventRepository extends JpaRepository<Event, Long> {
 
     List<Event> findByPublishedTrueOrderByStartDateDesc();
     Optional<Event> findByTitle(String title);
+    boolean existsByImage_IdAndPublishedTrue(Long imageId);
 }
