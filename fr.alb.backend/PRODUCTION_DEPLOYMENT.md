@@ -24,6 +24,16 @@ Depuis `fr.alb.backend` :
 docker build -t alb-backend:local .
 ```
 
+Pour un hébergement mono-serveur, le fichier `docker-compose.prod.example.yml` fournit une base opérationnelle : base PostgreSQL sur réseau privé, API non exposée publiquement (liaison `127.0.0.1:8080`) et volumes persistants **distincts** pour les données PostgreSQL et les médias. Exemple de validation locale avec des variables stockées hors Git :
+
+```bash
+docker compose --env-file .env -f docker-compose.prod.example.yml config
+docker compose --env-file .env -f docker-compose.prod.example.yml up -d --build
+docker compose --env-file .env -f docker-compose.prod.example.yml logs --tail=100 api
+```
+
+**Attention :** ce fichier Compose ne configure **pas** de reverse proxy, de certificat TLS, de DNS, de sauvegardes ni de supervision. Il ne faut pas le considérer comme un déploiement public terminé. Le reverse proxy HTTPS devra servir l'API depuis la même origine que le back-office, et transmettre correctement les en-têtes `X-Forwarded-*`. Ne jamais rendre PostgreSQL accessible à Internet.
+
 Publier l'image et déployer **uniquement après la recette et une sauvegarde**. L'application utilise le port 8080 à l'intérieur du conteneur et le répertoire `/data/uploads` pour les fichiers si `ALB_UPLOAD_DIR` est configuré ainsi. Fournir les variables sensibles par un gestionnaire de secrets ou un fichier de configuration hors Git. Ne pas publier directement le port 8080 en production sans reverse proxy HTTPS.
 
 ## Tests attendus avant feu vert
