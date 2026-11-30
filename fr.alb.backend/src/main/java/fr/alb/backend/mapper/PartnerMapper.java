@@ -46,6 +46,7 @@ public class PartnerMapper {
         partner.setName(request.getName());
         partner.setType(request.getType());
         partner.setWebsiteUrl(request.getWebsiteUrl());
+        partner.setDescription(request.getDescription());
         partner.setDisplayOrder(request.getDisplayOrder());
     }
 }
