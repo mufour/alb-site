@@ -22,6 +22,13 @@ if (track) {
     }
     animate();
 
+    // A published CMS banner replaces the legacy images after they have all loaded.
+    // Reset the animation so the new track starts at the correct position.
+    document.addEventListener('alb:banner-updated', () => {
+        position = 0;
+        track.style.transform = 'translateX(0px)';
+    });
+
     /* Arrêt défilement hors écran*/
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
